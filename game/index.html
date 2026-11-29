@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wreckyard — Physics Sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #toolbar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    height: 54px; box-sizing: border-box; overflow-x: auto; overflow-y: hidden;
+    padding: 8px 12px; background: #1b2130; border-bottom: 2px solid #2c3547;
+    color: #eef1f5; z-index: 2; scrollbar-width: thin;
+  }
+  #toolbar .brand { font-weight: 800; font-size: 20px; color: #ffd94d; margin-right: 8px; letter-spacing: 0.5px; flex-shrink: 0; }
+  #toolbar .sep { width: 2px; height: 26px; background: #2c3547; margin: 0 4px; flex-shrink: 0; }
+  #toolbar button {
+    background: #2a3244; color: #eef1f5; border: 2px solid #3a4459; border-radius: 8px;
+    padding: 7px 12px; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+  }
+  #toolbar button:hover { background: #35405a; }
+  #toolbar button.active { background: #ffd94d; color: #1b2130; border-color: #ffd94d; }
+  #toolbar button.danger { border-color: #7a3a3a; }
+  #toolbar .spacer { flex: 1; }
+  #hud { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+  #hud b { color: #ffd94d; font-size: 17px; }
+  #goalbar {
+    display: flex; align-items: baseline; gap: 10px; height: 34px; box-sizing: border-box;
+    padding: 6px 14px; background: #232a3a; color: #dfe5ee; font-size: 14px; border-bottom: 2px solid #2c3547;
+  }
+  #goalbar #goal-text { font-weight: 700; color: #8be0a4; }
+  #goalbar #goal-detail { color: #ffd94d; font-weight: 700; margin-left: auto; }
+  #stage { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hint {
+    position: absolute; left: 12px; bottom: 10px; background: rgba(17,22,32,0.78); color: #eef1f5;
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; pointer-events: none;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar">
+    <span class="brand">WRECKYARD</span>
+    <button data-tool="ball" title="Ball (1)">Ball</button>
+    <button data-tool="crate" title="Crate (2)">Crate</button>
+    <button data-tool="plank" title="Plank (3)">Plank</button>
+    <button data-tool="wheel" title="Wheel (4)">Wheel</button>
+    <button data-tool="bomb" title="Bomb (5)">Bomb</button>
+    <button data-tool="wrecker" title="Wrecker (6)">Wrecker</button>
+    <button data-tool="grab" title="Grab (7)">Grab</button>
+    <button data-tool="erase" title="Eraser (8)">Eraser</button>
+    <span class="sep"></span>
+    <button data-scene="free" title="Free Build">Free Build</button>
+    <button data-scene="tower" title="Tower Takedown">Tower</button>
+    <button data-scene="bridge" title="Bridge the Gap">Bridge</button>
+    <button data-scene="domino" title="Domino Run">Domino</button>
+    <span class="sep"></span>
+    <button data-gravity="moon" title="Moon gravity">Moon</button>
+    <button data-gravity="earth" title="Earth gravity">Earth</button>
+    <button data-gravity="jupiter" title="Jupiter gravity">Jupiter</button>
+    <span class="sep"></span>
+    <button id="test-ball" style="display:none" title="Roll the test ball across your bridge">Test Ball</button>
+    <button id="pause-btn" title="Pause (P)">Pause</button>
+    <button id="clear-btn" class="danger" title="Clear the yard">Clear</button>
+    <button id="sound-btn" title="Toggle sound">Sound on</button>
+    <span class="spacer"></span>
+    <span id="hud">Score <b id="score-value">0</b> · Parts <b id="parts-value">0</b></span>
+  </div>
+  <div id="goalbar">
+    <span id="goal-text">Build anything. Chaos earns points.</span>
+    <span id="hint-text">Click to drop a steel ball</span>
+    <span id="goal-detail"></span>
+  </div>
+  <div id="stage">
+    <canvas id="game" aria-label="Wreckyard: a physics sandbox. Spawn balls, crates, planks, wheels and bombs, build structures, then knock them down."></canvas>
+    <div id="hint">1-8 tools · P pause · B boom all bombs · drag planks end to end</div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
